@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Redirect root to login page
+RewriteRule ^$ index.php?page=auth/login [L]
+
+# Redirect all other requests to index.php with page parameter
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
